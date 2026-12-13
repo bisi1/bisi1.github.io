@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free WCAG accessibility checker from Virtuous IT Solutions. Enter a web page address to see automated axe-core findings mapped to WCAG 2.2 success criteria.">
+  <meta name="theme-color" content="#07111f">
+  <title>WCAG Accessibility Checker | Virtuous IT Solutions</title>
+  <link rel="canonical" href="https://www.virtuousitsolutions.co.uk/wcag-checker.html">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/wcag-checker.css">
+</head>
+<body class="inner-page wcag-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="index.html#home" aria-label="Virtuous IT Solutions home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Virtuous IT <span>Solutions</span></span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Open navigation</span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html#services">Services</a><a href="index.html#approach">Approach</a><a href="index.html#team">Team</a><a href="wcag-checker.html" aria-current="page">WCAG Check</a><a href="index.html#contact" class="nav-cta">Start a conversation <span aria-hidden="true">↗</span></a></nav></div></header>
+
+  <main id="main">
+    <section class="service-hero wcag-hero">
+      <div class="shell">
+        <p class="breadcrumb"><a href="manual-automation-testing.html">Software testing</a><span aria-hidden="true">/</span><span>WCAG checker</span></p>
+        <div class="wcag-hero-copy">
+          <p class="eyebrow"><span></span> Free accessibility check</p>
+          <h1>Is your website <em>accessible?</em></h1>
+          <p>Enter a web page address. We load it in a real browser, run the axe-core accessibility engine against it and map every failure to the WCAG success criterion it affects.</p>
+        </div>
+
+        <form class="wcag-form" id="wcag-form" novalidate>
+          <div class="wcag-url-row">
+            <label for="wcag-url">Web page address</label>
+            <div class="wcag-url-input">
+              <input id="wcag-url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://www.example.com/" required aria-describedby="wcag-url-hint wcag-url-error">
+              <button class="button button-primary" type="submit" id="wcag-submit">Check accessibility <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="wcag-hint" id="wcag-url-hint">Public pages only. One page is checked per run and it usually takes 20 to 60 seconds.</p>
+            <p class="wcag-error" id="wcag-url-error" hidden></p>
+          </div>
+          <div class="wcag-options">
+            <fieldset>
+              <legend>Device</legend>
+              <label><input type="radio" name="strategy" value="desktop" checked> Desktop</label>
+              <label><input type="radio" name="strategy" value="mobile"> Mobile</label>
+            </fieldset>
+            <div class="wcag-select">
+              <label for="wcag-standard">Standard</label>
+              <select id="wcag-standard" name="standard">
+                <option value="2.2" selected>WCAG 2.2</option>
+                <option value="2.1">WCAG 2.1</option>
+                <option value="2.0">WCAG 2.0</option>
+              </select>
+            </div>
+            <div class="wcag-select">
+              <label for="wcag-level">Level</label>
+              <select id="wcag-level" name="level">
+                <option value="A">A</option>
+                <option value="AA" selected>AA</option>
+                <option value="AAA">AAA</option>
+              </select>
+            </div>
+            <label class="wcag-check"><input type="checkbox" name="bestPractice" id="wcag-bp"> Include best-practice rules</label>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="wcag-results-section" aria-labelledby="wcag-results-title">
+      <div class="shell">
+        <div class="wcag-status" id="wcag-status" role="status" aria-live="polite"></div>
+        <div id="wcag-results" hidden>
+          <div class="wcag-summary">
+            <div>
+              <p class="kicker">Results</p>
+              <h2 id="wcag-results-title" tabindex="-1">Accessibility report</h2>
+              <p class="wcag-target" id="wcag-target"></p>
+            </div>
+            <div class="wcag-actions">
+              <button class="button wcag-button-outline" type="button" id="wcag-download">Download JSON</button>
+              <button class="button wcag-button-outline" type="button" id="wcag-print">Print report</button>
+            </div>
+          </div>
+          <div class="wcag-tiles" id="wcag-tiles"></div>
+          <div class="wcag-gate" id="wcag-gate"></div>
+
+          <h3 class="wcag-group-title">Failed checks <span id="wcag-fail-count"></span></h3>
+          <div id="wcag-failures" class="wcag-issues"></div>
+
+          <h3 class="wcag-group-title">Needs manual review <span id="wcag-manual-count"></span></h3>
+          <p class="wcag-group-intro">Automated tools cannot decide these. Check them by hand with a keyboard and a screen reader.</p>
+          <ul id="wcag-manual" class="wcag-plain-list"></ul>
+
+          <details class="wcag-passed">
+            <summary>Passed checks <span id="wcag-pass-count"></span></summary>
+            <ul id="wcag-passes" class="wcag-plain-list"></ul>
+          </details>
+
+          <p class="wcag-disclaimer">Automated scanning finds roughly a third of accessibility problems and does not prove WCAG conformance. Results come from axe-core rules run by Google Lighthouse on a single page. Need a full audit, crawling of a whole site or manual testing with assistive technology? <a href="index.html#contact">Talk to us</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-main"><a class="brand brand-footer" href="index.html#home" aria-label="Virtuous IT Solutions home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Virtuous IT <span>Solutions</span></span></a><p>Cloud, delivery and software testing<br>for ambitious organisations.</p><nav aria-label="Footer navigation"><a href="index.html#services">Services</a><a href="index.html#approach">Approach</a><a href="index.html#team">Team</a><a href="wcag-checker.html">WCAG Check</a><a href="index.html#contact">Contact</a></nav></div><div class="shell footer-bottom"><p>© <span id="year"></span> Virtuous IT Solutions</p><p>Built with care. Engineered for change.</p></div></footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/axe-wcag-map.js" defer></script>
+  <script src="js/wcag-checker.js" defer></script>
+</body>
+</html>
